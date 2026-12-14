@@ -648,6 +648,64 @@
         }
       }
     },
+    "/search": {
+      "get": {
+        "tags": [
+          "search"
+        ],
+        "operationId": "searchWeb",
+        "summary": "Web and place search for fresh facts",
+        "description": "Free multi-engine search (Bing HTML, DuckDuckGo HTML, OpenStreetMap Nominatim for restaurants/bars near a city with coordinates). Used by the app to ground dots compositions with up-to-date facts. Best-effort: returns an empty list when every engine fails.\n",
+        "security": [
+          {
+            "oauth2": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
     "/prompt-suggestions": {
       "get": {
         "tags": [
@@ -4878,6 +4936,52 @@
             ],
             "description": "Indicative wait before this job starts: `queue_position` drained at the number of dispatcher workers, using `estimated_duration_seconds` as the per-job time. 0 while running, null once terminal or when the position is unavailable. Never an SLA.\n",
             "example": 0
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "required": [
+          "title",
+          "snippet",
+          "source"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "web",
+              "osm"
+            ]
+          }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchResult"
+            }
           }
         }
       },

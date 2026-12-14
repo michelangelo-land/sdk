@@ -264,6 +264,19 @@ export interface Project {
   input_images?: JobAttachmentRef[];
 }
 
+export interface SearchResult {
+  title: string;
+  snippet: string;
+  url?: string;
+  lat?: number;
+  lng?: number;
+  source: "web" | "osm";
+}
+
+export interface SearchResponse {
+  results: SearchResult[];
+}
+
 /** `author` embed on `Project` — `{ username, avatar_url }`. */
 export interface ProjectAuthor {
   username?: string | null;

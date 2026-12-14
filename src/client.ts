@@ -6,6 +6,7 @@ import type { PkceCrypto } from "./pkce.js";
 import type { SessionLock, SessionStorage } from "./storage.js";
 import type {
   AttachmentsManifest,
+  SearchResponse,
   AvatarUploadResponse,
   BillingCheckout,
   BlockResponse,
@@ -462,6 +463,16 @@ export class MichelangeloClient {
    * (default 20, max 100), no cursor. Authenticated — pre-login clients use a
    * bundled fallback and refresh after login.
    */
+  /**
+   * `GET /search` — free web and OSM place search for fresh facts (dots context).
+   */
+  searchWeb(query: string, limit = 5): Promise<SearchResponse> {
+    const params = new URLSearchParams();
+    params.set("q", query);
+    params.set("limit", String(limit));
+    return this.request<SearchResponse>(`/search?${params.toString()}`);
+  }
+
   listPromptSuggestions(
     options: ListPromptSuggestionsOptions = {},
   ): Promise<PromptSuggestionsPage> {

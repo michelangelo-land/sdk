@@ -32,7 +32,7 @@ const EXPECTED = {
   operations: [
     "getHealth", "getOpenApiDocument", "getDocs", "getWhoami", "getMe",
     "updateMe", "deleteMe", "uploadMyAvatar", "getPublicProfile", "createJob", "uploadJobAttachments",
-    "getJob", "getActiveJob", "listPromptSuggestions", "getDailyPromptSuggestion",
+    "getJob", "getActiveJob", "searchWeb", "listPromptSuggestions", "getDailyPromptSuggestion",
     "listProjects", "createProject",
     "createBillingCheckout",
     "handleBillingWebhook", "getProject", "updateProject", "deleteProject",
@@ -53,7 +53,7 @@ const EXPECTED = {
   ],
   paths: [
     "/health", "/openapi.json", "/docs", "/whoami", "/me", "/me/avatar", "/users/{userId}",
-    "/jobs", "/jobs/active", "/jobs/attachments", "/jobs/{jobId}", "/prompt-suggestions",
+    "/jobs", "/jobs/active", "/jobs/attachments", "/jobs/{jobId}", "/search", "/prompt-suggestions",
     "/prompt-suggestions/daily", "/projects",
     "/billing/checkouts", "/billing/webhooks", "/projects/{projectId}",
     "/projects/{projectId}/files",
@@ -77,7 +77,7 @@ const EXPECTED = {
   implementedBySdk: [
     "getHealth", "getWhoami", "getMe", "updateMe", "deleteMe", "uploadMyAvatar",
     "getPublicProfile",
-    "createJob", "uploadJobAttachments", "getJob", "getActiveJob", "listPromptSuggestions",
+    "createJob", "uploadJobAttachments", "getJob", "getActiveJob", "searchWeb", "listPromptSuggestions",
     "getDailyPromptSuggestion", "listProjects", "createProject",
     "getProject", "updateProject", "deleteProject", "listProjectFiles", "saveProjectFiles",
     "getProjectSourceImage", "generateProjectIcon", "pushProjectToGithub", "reshareProject", "listPreviewErrors",
