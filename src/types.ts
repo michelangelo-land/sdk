@@ -253,6 +253,11 @@ export interface Project {
   author?: ProjectAuthor | null;
   created_at: string;
   updated_at?: string;
+  /** Render engine for the preview (sandbox = Expo app, dots = composition spec). */
+  engine?: "sandbox" | "dots";
+  /** Dots composition spec (JSON) when engine = dots. */
+  spec?: Record<string, unknown>;
+  spec_version?: number;
 }
 
 /** `author` embed on `Project` — `{ username, avatar_url }`. */
@@ -301,6 +306,9 @@ export interface UpdateProjectRequest {
   /** 1–30 chars when sent (validated server-side; no local validation). */
   name?: string;
   shared?: boolean;
+  engine?: "sandbox" | "dots";
+  spec?: Record<string, unknown>;
+  spec_version?: number;
 }
 
 export interface ProjectFile {
