@@ -3688,6 +3688,38 @@
           },
           "shared": {
             "type": "boolean"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "sandbox",
+              "dots"
+            ],
+            "description": "Render engine for the project preview (sandbox = Expo app, dots = composition spec)"
+          },
+          "spec": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Dots composition spec (JSON), used when engine = dots"
+          },
+          "spec_version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Monotonic spec version for cache busting"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "description": "Exact creation prompt stored on the project (jobs-agnostic tracking)"
+          },
+          "attachments": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "Input images uploaded with POST /jobs/attachments; copied durably into project-media",
+            "items": {
+              "$ref": "#/components/schemas/JobAttachmentRef"
+            }
           }
         }
       },
@@ -4978,6 +5010,37 @@
           "updated_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "sandbox",
+              "dots"
+            ],
+            "description": "Render engine for the project preview"
+          },
+          "spec": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Dots composition spec (JSON) when engine = dots"
+          },
+          "spec_version": {
+            "type": "integer",
+            "description": "Monotonic spec version for cache busting"
+          },
+          "source_prompt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact prompt that created the project (including dots on-device generations)"
+          },
+          "input_images": {
+            "type": "array",
+            "description": "Durable input images stored in project-media (dots generations)",
+            "items": {
+              "$ref": "#/components/schemas/JobAttachmentRef"
+            }
           }
         }
       },

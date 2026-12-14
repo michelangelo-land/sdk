@@ -258,6 +258,10 @@ export interface Project {
   /** Dots composition spec (JSON) when engine = dots. */
   spec?: Record<string, unknown>;
   spec_version?: number;
+  /** Exact creation prompt stored on the project (also for dots on-device runs). */
+  source_prompt?: string | null;
+  /** Durable input images copied into project-media (dots generations). */
+  input_images?: JobAttachmentRef[];
 }
 
 /** `author` embed on `Project` — `{ username, avatar_url }`. */
@@ -309,6 +313,10 @@ export interface UpdateProjectRequest {
   engine?: "sandbox" | "dots";
   spec?: Record<string, unknown>;
   spec_version?: number;
+  /** Exact creation prompt, persisted on the project for tracking. */
+  prompt?: string;
+  /** Input images uploaded with uploadJobAttachments; copied into project-media. */
+  attachments?: JobAttachmentRef[];
 }
 
 export interface ProjectFile {
