@@ -4962,6 +4962,10 @@
           "lng": {
             "type": "number"
           },
+          "image": {
+            "type": "string",
+            "description": "Direct image URL (Wikipedia thumbnail for covers/images)"
+          },
           "source": {
             "type": "string",
             "enum": [

@@ -270,6 +270,8 @@ export interface SearchResult {
   url?: string;
   lat?: number;
   lng?: number;
+  /** Direct image URL (Wikipedia thumbnail for covers/images). */
+  image?: string;
   source: "web" | "osm";
 }
 
